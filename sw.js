@@ -1,4 +1,4 @@
-const CACHE='axt-v541-offline-complete';
+const CACHE='axt-v542-offline-complete';
 const FILES=['./', './index.html', './manifest.webmanifest', './assets/dt-1-1.jpg', './assets/dt-1-2.jpg', './assets/dt-2-1.jpg', './assets/dt-2-2.jpg', './assets/dt-3-1.jpg', './assets/dt-3-2.jpg', './assets/dt-4-1.jpg', './assets/dt-4-2.jpg', './assets/memory-1.jpg', './assets/memory-2.jpg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('axt-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
